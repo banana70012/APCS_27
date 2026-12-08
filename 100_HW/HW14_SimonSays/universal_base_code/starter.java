@@ -13,7 +13,8 @@ class starter {
         System.out.println("Please enter a difficulty level: 1, 2, or 3");
         int diff = sc.nextInt();
         sc.nextLine();
-
+        String ans = "";
+        boolean lost = false;
         /* 
             Basics of the game:
             - Given a set of words, the player must memorize the colors
@@ -35,43 +36,177 @@ class starter {
         // Feel free to comment out the test code above when you start your assignment
 
         if(diff == 1){
-            /*
-                Difficulty level 1:
-                    The user will receive a series of colors as words (ex. "Red", "Blue", "Green", etc.)
-                    The user must type in the colors in the correct order
+            int cheeseburger = 1;
+            String[] listman = new String[1000000];
+            while(!lost){
+                listman[cheeseburger-1] = getColorWord();
+                System.out.println("Round "+cheeseburger);
+                System.out.println("Please memorize the following:");
+                for(int i = 0; i <cheeseburger; i++){
+                    System.out.println(listman[i]);
+                }
+                delay(5);
+                Colors.println();
+                Colors.println();
+                Colors.println();
+                Colors.println();
+                Colors.println();
+                Colors.println();
+                Colors.println();
+                System.out.println("Type in the colors one at a time!");
+                for(int i = 0; i < cheeseburger; i++){
+                    String cheese = sc.nextLine();
+                    if(!cheese.equalsIgnoreCase(listman[i])){
+                        System.out.println("You lost!");
+                        System.out.println("The correct colors were:");
 
-                1. The game should repeat until the player loses
-                2. Each round, a new set of words is generated. The game starts at 1 word and adds one more word each round.
-                    - All words should be randomly chosen and stored to be checked later
-                    - Print each word when generated for the user to start to memorize
-                3. Tell the user to memorize the phrase then start the count down of 5 seconds
-                4. After the delay, print a bunch of new lines to clear the screen
-                5. Prompt the user to type in each color one at a time
-                    - Take in as many inputs as there words generated
-                    - Check all words against the generated list of words
-                    - ALL words should be taken in, THEN you can tell the user if they lost
-                    - This means checking and keeping track of if they lost or not
-                6. Once all inputs are taken in 
-                    - Tell the user if they lost or won
-                    - If they lost, print out the correct series of colors and end the game
-                    - If they won, start a new round with one more word (start back at step 1)
-            */
-
-
+                        for(int e = 0; e <cheeseburger; e++){
+                        System.out.println(listman[e]);
+                        }
+                        lost = true;
+                        break;
+                        
+                }
+                }
+                cheeseburger++;
+                
+            }
         }
         else if(diff == 2){
-            /*
-                Difficulty level 2:
-                    This should act the same as difficulty level 1 with the following changes:
-                    The user will receive a series of colors as words AND as text color (ex. "Red", "Blue", "Green", etc.)
-                    The computer will randomly choose either to check the word as text or as a color
-                    The user must type in the colors in the correct order by either text or text color
-                    Both the text words and the text colors should be stored to be checked later
-            */
-
-
+            String cheese;
+            int cheeseburger = 1;
+            String[] listman = new String[1000000];
+            String[] listman_color = new String[1000000];
+            int randomdude = 0;
+            while(!lost){
+                listman[cheeseburger-1] = getColorWord();
+                listman_color[cheeseburger-1] = getColorWord();
+                System.out.println("Round "+cheeseburger);
+                System.out.println("Please memorize the following:");
+                for(int i = 0; i <cheeseburger; i++){
+                    Colors.println(listman[i],listman_color[i]);
+                }
+                delay(5);
+                Colors.println();
+                Colors.println();
+                Colors.println();
+                Colors.println();
+                Colors.println();
+                Colors.println();
+                Colors.println();
+                System.out.println("Type in the colors one at a time!");
+                for(int i = 0; i < cheeseburger; i++){
+                    randomdude = (int)(Math.random()*2);
+                    if(randomdude == 0){
+                    System.out.println("Please input the color of the word!");
+                    cheese = sc.nextLine();
+                    if(!cheese.equalsIgnoreCase(listman_color[i])){
+                        System.out.println("You lost!");
+                        System.out.println("The correct words were:");
+                        for(int e = 0; e <cheeseburger; e++){
+                        Colors.println(listman[e],listman_color[e]);
+                        }
+                        lost = true;
+                        break;
+                        
+                }
+            }
+                if(randomdude == 1){
+                    System.out.println("Please input the word! ");
+                    cheese = sc.nextLine();
+                    if(!cheese.equalsIgnoreCase(listman[i])){
+                        System.out.println("You lost!");
+                        System.out.println("The correct words were:");
+                        for(int e = 0; e <cheeseburger; e++){
+                        Colors.println(listman[e],listman_color[e]);
+                        }
+                        lost = true;
+                        break;
+                        
+                }
+                }
+                
+                
+            }
+            cheeseburger++;
         }
+    }
         else if(diff == 3){
+            String cheese;
+            int cheeseburger = 1;
+            String[] listman = new String[1000000];
+            String[] listman_color = new String[1000000];
+            String[] listman_highlight = new String[1000000];
+            int randomdude = 0;
+            while(!lost){
+                listman[cheeseburger-1] = getColorWord();
+                listman_color[cheeseburger-1] = getColorWord();
+                listman_highlight[cheeseburger-1] = getColorWord();
+                System.out.println("Round "+cheeseburger);
+                System.out.println("Please memorize the following:");
+                for(int i = 0; i <cheeseburger; i++){
+                    Colors.println(listman[i],listman_color[i],listman_highlight[i]);
+                }
+                delay(5);
+                Colors.println();
+                Colors.println();
+                Colors.println();
+                Colors.println();
+                Colors.println();
+                Colors.println();
+                Colors.println();
+                System.out.println("Type in the colors one at a time!");
+                for(int i = 0; i < cheeseburger; i++){
+                    randomdude = (int)(Math.random()*3);
+                    if(randomdude == 0){
+                    System.out.println("Please input the color of the word!");
+                    cheese = sc.nextLine();
+                    if(!cheese.equalsIgnoreCase(listman_color[i])){
+                        System.out.println("You lost!");
+                        System.out.println("The correct words were:");
+                        for(int e = 0; e <cheeseburger; e++){
+                        Colors.println(listman[e],listman_color[e],listman_highlight[e]);
+                        }
+                        lost = true;
+                        break;
+                        
+                }
+            }
+                if(randomdude == 1){
+                    System.out.println("Please input the word! ");
+                    cheese = sc.nextLine();
+                    if(!cheese.equalsIgnoreCase(listman[i])){
+                        System.out.println("You lost!");
+                        System.out.println("The correct words were:");
+                        for(int e = 0; e <cheeseburger; e++){
+                        Colors.println(listman[e],listman_color[e],listman_highlight[e]);
+                        }
+                        lost = true;
+                        break;
+                        
+                }
+                }
+                if(randomdude == 2){
+                    System.out.println("Please input the highlight!");
+                    cheese = sc.nextLine();
+                    if(!cheese.equalsIgnoreCase(listman_highlight[i])){
+                        System.out.println("You lost!");
+                        System.out.println("The correct words were:");
+                        for(int e = 0; e <cheeseburger; e++){
+                        Colors.println(listman[e],listman_color[e],listman_highlight[e]);
+                        }
+                        lost = true;
+                        break;
+                        
+                }
+                }
+                
+                
+            }
+            cheeseburger++;
+        }
+            
+            
             /*
                 Difficulty level 3:
                     This should act the same as difficulty level 2 with the following changes:
