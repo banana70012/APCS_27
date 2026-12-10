@@ -29,7 +29,28 @@ class starter {
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
-
+        int strength0 = 0;
+        int strength1 = 0;
+        int strength2 = 0;
+        int strength3 = 0;
+        for(int cheese = 0; cheese <passwords.length; cheese++){
+            if(passwords[cheese].length()>=8&&(passwords[cheese].contains("!")||passwords[cheese].contains("@")||passwords[cheese].contains("#")||passwords[cheese].contains("$")||passwords[cheese].contains("%")||passwords[cheese].contains("^")||passwords[cheese].contains("&")||passwords[cheese].contains("*"))){
+                strength3++;
+            }
+            else if(passwords[cheese].length()>=8){
+                strength1++;
+            }
+            else if(passwords[cheese].contains("!")||passwords[cheese].contains("@")||passwords[cheese].contains("#")||passwords[cheese].contains("$")||passwords[cheese].contains("%")||passwords[cheese].contains("^")||passwords[cheese].contains("&")||passwords[cheese].contains("*")){
+                strength2++;
+            }
+            else{
+                strength0++;
+            }
+        }
+        System.out.println("There were "+strength0+" level zero passwords");
+        System.out.println("There were "+strength1+" level one passwords");
+        System.out.println("There were "+strength2+" level two passwords");
+        System.out.println("There were "+strength3+" level three passwords");
 		
 	}
 }
